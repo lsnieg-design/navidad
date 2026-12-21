@@ -1,442 +1,137 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bolillero Navideño</title>
-
 <style>
-:root {
-  --verde:#173f33;
-  --verde2:#285b47;
-  --bordo:#982c3a;
-  --dorado:#c49a50;
-  --crema:#fbf5e9;
-  --texto:#29382f;
-}
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--texto);
-  background:linear-gradient(140deg,#fffdf7,#f1e5d0);
-  min-height:100vh;
-}
-
-header {
-  background:linear-gradient(120deg,#12372d,#285b47);
-  color:white;
-  text-align:center;
-  padding:25px 15px;
-  border-bottom:5px solid var(--dorado);
-}
-
-header h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(28px,5vw,48px);
-  margin:8px 0;
-}
-
-header p { margin:0;color:#e8dfc9; }
-
-main {
-  max-width:1250px;
-  width:94%;
-  margin:25px auto;
-}
-
-.top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-
-.counter {
-  background:white;
-  padding:12px 18px;
-  border-radius:15px;
-  box-shadow:0 4px 15px #00000010;
-  font-weight:bold;
-  color:var(--verde);
-}
-
-.counter strong { font-size:25px; }
-
-.progress {
-  height:7px;
-  background:#e7dfd1;
-  border-radius:10px;
-  overflow:hidden;
-  margin-top:7px;
-  width:200px;
-}
-
-.progress div {
-  height:100%;
-  width:0;
-  background:var(--dorado);
-  transition:.3s;
-}
-
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 280px;
-  gap:18px;
-}
-
-.panel {
-  background:#fffdf8;
-  border:1px solid #e5d8c1;
-  border-radius:22px;
-  padding:22px;
-  box-shadow:0 10px 30px #0000000c;
-}
-
-.photo {
-  height:clamp(300px,48vw,570px);
-  width:100%;
-  background:#f5eddf;
-  border:7px solid white;
-  border-radius:17px;
-  box-shadow:0 4px 20px #00000015;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:hidden;
-}
-
-.photo img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-.placeholder {
-  text-align:center;
-  color:var(--verde);
-  padding:20px;
-}
-
-.placeholder div { font-size:65px; }
-
-.current-name {
-  font-family:Georgia,serif;
-  font-size:25px;
-  font-weight:bold;
-  text-align:center;
-  margin:17px 0;
-  color:var(--verde);
-}
-
-.buttons {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:10px;
-  margin-top:15px;
-}
-
-button {
-  border:0;
-  border-radius:30px;
-  padding:13px 20px;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-button:hover { filter:brightness(1.08);transform:translateY(-1px); }
-button:disabled { opacity:.4;cursor:not-allowed; }
-
-.primary { background:var(--bordo);color:white; }
-.secondary { background:#e9dfcd;color:var(--verde); }
-.dark { background:var(--verde);color:white; }
-
-.side h2 {
-  color:var(--verde);
-  font-family:Georgia,serif;
-  margin-top:0;
-}
-
-.history {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  max-height:520px;
-  overflow-y:auto;
-}
-
-.thumb {
-  position:relative;
-  border:2px solid #e5d8c1;
-  border-radius:9px;
-  overflow:hidden;
-  padding:0;
-  background:#eee;
-  aspect-ratio:1;
-}
-
-.thumb img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.thumb span {
-  position:absolute;
-  top:4px;
-  left:4px;
-  background:var(--verde);
-  color:white;
-  padding:3px 7px;
-  border-radius:15px;
-  font-size:11px;
-}
-
-.verify {
-  margin-top:22px;
-  display:none;
-}
-
-.verify.active { display:block; }
-
-.verify h2 {
-  font-family:Georgia,serif;
-  color:var(--verde);
-  font-size:30px;
-}
-
-.verify-intro { color:#786e60; }
-
-.verify-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-  gap:14px;
-  margin-top:20px;
-}
-
-.verify-card {
-  background:#f5eddf;
-  padding:9px;
-  border-radius:12px;
-  text-align:center;
-}
-
-.verify-card img {
-  width:100%;
-  height:175px;
-  object-fit:contain;
-  background:white;
-  border-radius:8px;
-}
-
-.verify-card strong {
-  display:block;
-  padding:8px 2px;
-  overflow-wrap:anywhere;
-  color:var(--verde);
-}
-
-.prizes {
-  background:#f5eddf;
-  padding:15px;
-  border-radius:14px;
-  margin:18px 0;
-}
-
-.prize-form {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-
-input,select {
-  padding:11px;
-  border:1px solid #d8c9ad;
-  border-radius:9px;
-  font-size:15px;
-}
-
-input { flex:1;min-width:170px; }
-
-.winners {
-  margin-top:12px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.winner {
-  background:#e5efe5;
-  border:1px solid #c4d9c5;
-  border-radius:10px;
-  padding:9px;
-  color:var(--verde);
-}
-
-.empty {
-  color:#8d806d;
-  text-align:center;
-  padding:25px;
-  grid-column:1/-1;
-}
-
-footer {
-  text-align:center;
-  color:#847762;
-  padding:15px;
-}
-
-@media(max-width:800px) {
-  .layout { grid-template-columns:1fr; }
-  .history { grid-template-columns:repeat(5,1fr);max-height:230px; }
-  .photo { height:65vw; }
-}
-
-@media(max-width:450px) {
-  .history { grid-template-columns:repeat(4,1fr); }
-  .panel { padding:13px; }
-}
+:root{--green:#173f33;--green2:#245847;--red:#9d2635;--gold:#c69b4b;--cream:#fbf5e9;--ink:#26352e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#fffdf7 0,#f5ead8 58%,#ead9bd 100%)}
+header{background:linear-gradient(120deg,#12372d,#245847);color:#fff;text-align:center;padding:24px 16px 20px;border-bottom:5px solid var(--gold)}
+.kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:#e7d4a8;font-weight:700}
+h1{margin:5px 0 4px;font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem)}
+.subtitle{margin:0;color:#e8eee8}
+main{width:min(1180px,94vw);margin:24px auto 40px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.counter{background:#fff;border:1px solid #e4d5ba;border-radius:16px;padding:10px 16px;box-shadow:0 5px 18px #5a3b1710}
+.counter strong{font-size:1.35rem;color:var(--green)}
+.progress{height:8px;background:#e6dccb;border-radius:20px;overflow:hidden;margin-top:7px;width:min(260px,60vw)}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e4bd69);transition:width .3s}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:stretch}
+.draw-area,.side,.verify-panel{background:#fffdf8;border:1px solid #e6d8bf;border-radius:24px;box-shadow:0 14px 38px #553b1917}
+.draw-area{padding:clamp(14px,3vw,26px);text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
+.image-wrap{width:100%;height:clamp(260px,48vw,510px);background:linear-gradient(145deg,#f0e6d5,#fff);border:8px solid #fff;border-radius:18px;box-shadow:0 5px 22px #2e24151c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.image-wrap img{width:100%;height:100%;object-fit:contain}
+.placeholder{padding:30px;color:#7d715f}
+.placeholder .tree{font-size:4rem}
+.current-name{font:700 1.35rem Georgia,serif;color:var(--green);margin:14px 0 4px;min-height:1.7em}
+.hint{font-size:.9rem;color:#786e60;margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+button{border:0;border-radius:999px;padding:13px 20px;font-size:1rem;font-weight:750;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#a32637,#7d1d2b);color:#fff;box-shadow:0 6px 16px #8d263533;min-width:min(280px,100%)}
+.secondary{background:#e9dfcd;color:#3d4a40}
+.dark{background:var(--green);color:white}
+.small{padding:9px 14px;font-size:.88rem}
+.side{padding:16px;min-height:220px}
+.side h2{font:700 1.25rem Georgia,serif;color:var(--green);margin:2px 0 5px}
+.side p{font-size:.85rem;color:#817666;margin:0 0 12px}
+.history{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:510px;overflow:auto;padding:2px}
+.thumb{border:2px solid #e6d9c4;border-radius:10px;overflow:hidden;background:#f6efe3;position:relative;aspect-ratio:1;padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;left:4px;top:4px;background:#173f33;color:#fff;border-radius:20px;padding:2px 6px;font-size:.7rem;font-weight:800}
+.empty{grid-column:1/-1;color:#998d7a;font-size:.9rem;padding:22px 5px;text-align:center}
+.bottom{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.note{text-align:center;color:#786e60;font-size:.82rem;margin-top:12px}
+footer{text-align:center;color:#7d705f;padding:0 16px 28px;font-size:.8rem}
+.verify-panel{margin-top:18px;padding:clamp(16px,3vw,28px)}
+.verify-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.verify-head h2{font:700 clamp(1.5rem,3vw,2.2rem) Georgia,serif;color:var(--green);margin:4px 0}
+.verify-head p{color:#817666;margin:0 0 14px;max-width:650px}
+.prize-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f5eddf;padding:12px;border-radius:14px;margin:10px 0 14px}
+.prize-row label{font-weight:700;color:var(--green)}
+.prize-row select,.prize-row input{border:1px solid #d9c9ac;border-radius:9px;padding:10px 12px;background:#fff;font:inherit;color:#26352e}
+.prize-row input{flex:1;min-width:180px}
+.winner-list{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.winner-chip{background:#e8f0e9;border:1px solid #cbdccb;border-radius:10px;padding:8px 11px;font-size:.88rem;color:#214b39}
+.verify-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.verify-card{background:#f7f0e4;border:1px solid #e1d2b9;border-radius:14px;padding:8px;text-align:center;min-width:0}
+.verify-card img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:9px;display:block}
+.verify-card strong{display:block;color:#214b39;padding:7px 2px 2px;overflow-wrap:anywhere}
+.verify-card small{color:#897b67}
+.verify-empty{padding:28px;text-align:center;color:#8b7d68;background:#f7f0e4;border-radius:12px;grid-column:1/-1}
+@media(max-width:800px){.stage{grid-template-columns:1fr}.side{order:2}.history{grid-template-columns:repeat(5,1fr);max-height:220px}.image-wrap{height:min(72vw,440px)}}
+@media(max-width:420px){.history{grid-template-columns:repeat(4,1fr)}button{padding:12px 15px}}
+@media print{header,.actions,.bottom,.note{display:none}.stage{display:block}.side{display:none}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div>✨ EDICIÓN ESPECIAL ✨</div>
-  <h1>🎄 BOLILLERO NAVIDEÑO 🎄</h1>
-  <p>¡Que comience el bingo!</p>
+<div class="kicker">Edición especial · Navidad</div>
+<h1>🎄 Bolillero Navideño 🎄</h1>
+<p class="subtitle">Una imagen por vez. ¡Y ninguna se repite!</p>
 </header>
 
 <main>
+<div class="topline">
+<div><strong style="color:#245847">¡Que comience el bingo!</strong><div style="font-size:.85rem;color:#817666">Prepará los cartones y sacá la próxima imagen.</div></div>
+<div class="counter"><strong id="count">0 / 55</strong><div class="progress"><span id="progress"></span></div></div>
+</div>
 
-  <div class="top">
-    <div>
-      <strong>¡Mucha suerte a todos!</strong>
-      <div>Una imagen por vez. Ninguna se repite.</div>
-    </div>
+<section class="stage">
+<div class="draw-area">
+<div class="image-wrap" id="imageWrap">
+<div class="placeholder"><div class="tree">🎁</div><h2>¿Quién será el primero?</h2><p>Presioná el botón para sacar la primera imagen.</p></div>
+</div>
+<div class="current-name" id="currentName">¡Mucha suerte!</div>
+<p class="hint" id="hint">Las imágenes sorteadas aparecerán en el historial.</p>
+<div class="actions">
+<button class="primary" id="drawBtn">🎄 SACAR PRÓXIMA IMAGEN</button>
+<button class="secondary" id="undoBtn" disabled>↶ Deshacer última</button>
+</div>
+</div>
 
-    <div class="counter">
-      <strong id="count">0 / 55</strong>
-      <div class="progress"><div id="progress"></div></div>
-    </div>
-  </div>
+<aside class="side">
+<h2>Ya salieron</h2>
+<p id="historyCount">Todavía no salió ninguna.</p>
+<div class="history" id="history"><div class="empty">Acá van a aparecer las imágenes sorteadas.</div></div>
+</aside>
+</section>
 
-  <section class="layout" id="drawScreen">
+<div class="bottom">
+<button class="dark small" id="verifyBtn">🔎 Verificar línea / bingo</button>
+<button class="dark small" id="fullBtn">⛶ Pantalla completa</button>
+<button class="secondary small" id="resetBtn">↻ Reiniciar bingo</button>
+</div>
 
-    <div class="panel">
-      <div class="photo" id="photo">
-        <div class="placeholder">
-          <div>🎁</div>
-          <h2>¿Quién será el primero?</h2>
-          <p>Presioná el botón para sacar una imagen.</p>
-        </div>
-      </div>
+<section id="verifyPanel" class="verify-panel" hidden>
+<div class="verify-head">
+<div><div class="kicker" style="color:#a47b32">Control de ganadores</div><h2>Imágenes que ya salieron</h2><p>Compará este tablero con el cartón. Al volver, el sorteo seguirá exactamente donde quedó.</p></div>
+<button class="secondary small" id="backBtn">← Volver al sorteo</button>
+</div>
+<div class="prize-row">
+<label for="prizeSelect">Registrar premio:</label>
+<select id="prizeSelect">
+<option value="1">Premio 1</option>
+<option value="2">Premio 2</option>
+<option value="3">Premio 3</option>
+</select>
+<input id="winnerName" type="text" placeholder="Nombre del ganador/a">
+<button class="primary small" id="saveWinnerBtn">Guardar ganador</button>
+</div>
+<div id="winnerList" class="winner-list"></div>
+<div id="verifyGrid" class="verify-grid"></div>
+</section>
 
-      <div class="current-name" id="currentName">
-        ¡Mucha suerte!
-      </div>
-
-      <div class="buttons">
-        <button class="primary" id="drawBtn">
-          🎄 SACAR PRÓXIMA IMAGEN
-        </button>
-
-        <button class="secondary" id="undoBtn" disabled>
-          ↶ Deshacer última
-        </button>
-      </div>
-    </div>
-
-    <aside class="panel">
-      <h2>🎅 Ya salieron</h2>
-      <p id="historyCount">Todavía no salió ninguna.</p>
-      <div class="history" id="history">
-        <div class="empty">Acá aparecerán las imágenes.</div>
-      </div>
-    </aside>
-
-  </section>
-
-  <div class="buttons">
-    <button class="dark" id="verifyBtn">
-      🔎 VERIFICAR LÍNEA / BINGO
-    </button>
-
-    <button class="secondary" id="fullBtn">
-      ⛶ Pantalla completa
-    </button>
-
-    <button class="secondary" id="resetBtn">
-      ↻ Reiniciar bingo
-    </button>
-  </div>
-
-  <section class="panel verify" id="verifyScreen">
-
-    <h2>🏆 Control de ganadores</h2>
-
-    <p class="verify-intro">
-      Estas son todas las imágenes que salieron hasta el momento.
-      Compará con el cartón del participante.
-    </p>
-
-    <div class="prizes">
-      <h3>Registrar ganador</h3>
-
-      <div class="prize-form">
-        <select id="prizeSelect">
-          <option value="1">Premio 1</option>
-          <option value="2">Premio 2</option>
-          <option value="3">Premio 3</option>
-        </select>
-
-        <input
-          type="text"
-          id="winnerName"
-          placeholder="Nombre del ganador/a"
-        >
-
-        <button class="primary" id="saveWinner">
-          Guardar ganador
-        </button>
-      </div>
-
-      <div class="winners" id="winners"></div>
-    </div>
-
-    <h3>Imágenes sorteadas</h3>
-
-    <div class="verify-grid" id="verifyGrid"></div>
-
-    <div class="buttons">
-      <button class="dark" id="backBtn">
-        ← VOLVER AL SORTEO
-      </button>
-    </div>
-
-  </section>
-
+<p class="note">Consejo: conectá la computadora a una pantalla grande. También podés usar la barra espaciadora para sacar la próxima imagen.</p>
 </main>
-
-<footer>
-  ✨ ¡Felices fiestas y buen bingo! ✨
-</footer>
+<footer>✨ ¡Felices fiestas y buen bingo! ✨</footer>
 
 <script>
-
-// ========================================
-// LAS 55 FOTOGRAFÍAS
-// ========================================
-
-const images = [
+// IMPORTANTE: las imágenes deben estar junto a este index.html.
+const IMAGES = [
 "aim 1.png",
 "aime .png",
 "aime 2.png",
@@ -494,394 +189,167 @@ const images = [
 "toto 1.png"
 ];
 
-// ========================================
-// VARIABLES DEL SORTEO
-// ========================================
-
-let remaining = images.map((_,i) => i);
+let remaining = IMAGES.map((_,i)=>i);
 let drawn = [];
 let current = null;
 let winners = [];
 
 const $ = id => document.getElementById(id);
+const imagePath = name => encodeURIComponent(name).replace(/%2F/g,"/");
 
-// ========================================
-// MOSTRAR IMAGEN ACTUAL
-// ========================================
-
-function showCurrent() {
-
-  const photo = $("photo");
-
-  if(current === null) {
-
-    photo.innerHTML = `
-      <div class="placeholder">
-        <div>🎁</div>
-        <h2>¿Quién será el primero?</h2>
-        <p>Presioná el botón para comenzar.</p>
-      </div>
-    `;
-
-    $("currentName").textContent = "¡Mucha suerte!";
-
-  } else {
-
-    const img = document.createElement("img");
-
-    img.src = "imagenes/" + encodeURIComponent(images[current]);
-    img.alt = images[current];
-
-    photo.innerHTML = "";
-    photo.appendChild(img);
-
-    $("currentName").textContent =
-      images[current].replace(".png","");
-  }
-
-  $("count").textContent =
-    drawn.length + " / " + images.length;
-
-  $("progress").style.width =
-    (drawn.length / images.length * 100) + "%";
-
-  $("historyCount").textContent =
-    drawn.length === 0
-    ? "Todavía no salió ninguna."
-    : drawn.length + " imágenes sorteadas.";
-
-  $("drawBtn").disabled = remaining.length === 0;
-
-  $("drawBtn").textContent =
-    remaining.length === 0
-    ? "🎉 ¡SALIERON TODAS!"
-    : "🎄 SACAR PRÓXIMA IMAGEN";
-
-  $("undoBtn").disabled = drawn.length === 0;
-
-  renderHistory();
+function showCurrent(){
+ const wrap=$("imageWrap");
+ if(current===null){
+  wrap.innerHTML='<div class="placeholder"><div class="tree">🎁</div><h2>¿Quién será el primero?</h2><p>Presioná el botón para sacar la primera imagen.</p></div>';
+  $("currentName").textContent="¡Mucha suerte!";
+  $("hint").textContent="Las imágenes sorteadas aparecerán en el historial.";
+ }else{
+  const name=IMAGES[current];
+  wrap.innerHTML="";
+  const img=document.createElement("img");
+  img.src=imagePath(name);
+  img.alt=name;
+  wrap.appendChild(img);
+  $("currentName").textContent=name.replace(".png","");
+  $("hint").textContent="Imagen "+drawn.length+" de "+IMAGES.length;
+ }
+ $("count").textContent=drawn.length+" / "+IMAGES.length;
+ $("progress").style.width=(drawn.length/IMAGES.length*100)+"%";
+ $("historyCount").textContent=drawn.length===0?"Todavía no salió ninguna.":drawn.length+" imagen"+(drawn.length===1?"":"es")+" sorteada"+(drawn.length===1?"":"s")+".";
+ $("drawBtn").disabled=remaining.length===0;
+ $("drawBtn").textContent=remaining.length===0?"🎉 ¡SALIERON TODAS!":"🎄 SACAR PRÓXIMA IMAGEN";
+ $("undoBtn").disabled=drawn.length===0;
+ renderHistory();
 }
 
-// ========================================
-// SACAR UNA IMAGEN ALEATORIA
-// ========================================
-
-function draw() {
-
-  if(remaining.length === 0) return;
-
-  const position = Math.floor(
-    Math.random() * remaining.length
-  );
-
-  current = remaining.splice(position,1)[0];
-
-  drawn.push(current);
-
-  showCurrent();
-}
-
-// ========================================
-// HISTORIAL DE IMÁGENES
-// ========================================
-
-function renderHistory() {
-
-  const history = $("history");
-
-  history.innerHTML = "";
-
-  if(drawn.length === 0) {
-
-    history.innerHTML =
-      '<div class="empty">Acá aparecerán las imágenes.</div>';
-
-    return;
-  }
-
-  drawn.forEach((index,position) => {
-
-    const button = document.createElement("button");
-    button.className = "thumb";
-    button.type = "button";
-
-    const img = document.createElement("img");
-
-    img.src =
-      "imagenes/" + encodeURIComponent(images[index]);
-
-    img.alt = images[index];
-
-    const number = document.createElement("span");
-
-    number.textContent = position + 1;
-
-    button.append(img,number);
-
-    button.title = images[index];
-
-    button.onclick = () => {
-
-      current = index;
-
-      const mainImg = document.createElement("img");
-
-      mainImg.src =
-        "imagenes/" + encodeURIComponent(images[index]);
-
-      $("photo").innerHTML = "";
-      $("photo").appendChild(mainImg);
-
-      $("currentName").textContent =
-        images[index].replace(".png","");
-
-    };
-
-    history.appendChild(button);
-
+function renderHistory(){
+ const box=$("history");
+ box.innerHTML="";
+ if(!drawn.length){
+  box.innerHTML='<div class="empty">Acá van a aparecer las imágenes sorteadas.</div>';
+  return;
+ }
+ drawn.forEach((idx,pos)=>{
+  const name=IMAGES[idx];
+  const b=document.createElement("button");
+  b.className="thumb";
+  b.type="button";
+  b.title="Imagen "+(pos+1)+": "+name;
+  const img=document.createElement("img");
+  img.src=imagePath(name);
+  img.alt=name;
+  const tag=document.createElement("span");
+  tag.textContent=pos+1;
+  b.append(img,tag);
+  b.addEventListener("click",()=>{
+   current=idx;
+   $("hint").textContent="Imagen "+(pos+1)+" de "+IMAGES.length+" · ya había salido";
+   showCurrent();
   });
+  box.appendChild(b);
+ });
 }
 
-// ========================================
-// DESHACER ÚLTIMA EXTRACCIÓN
-// ========================================
-
-function undo() {
-
-  if(drawn.length === 0) return;
-
-  const last = drawn.pop();
-
-  remaining.push(last);
-
-  current = drawn.length
-    ? drawn[drawn.length - 1]
-    : null;
-
-  showCurrent();
+function draw(){
+ if(!remaining.length)return;
+ const pick=Math.floor(Math.random()*remaining.length);
+ current=remaining.splice(pick,1)[0];
+ drawn.push(current);
+ showCurrent();
 }
 
-// ========================================
-// VERIFICAR LÍNEA O BINGO
-// ========================================
-
-function openVerify() {
-
-  $("drawScreen").style.display = "none";
-
-  $("verifyScreen").classList.add("active");
-
-  renderVerify();
-
-  window.scrollTo({top:0,behavior:"smooth"});
+function undo(){
+ if(!drawn.length)return;
+ const last=drawn.pop();
+ remaining.push(last);
+ current=drawn.length?drawn[drawn.length-1]:null;
+ showCurrent();
 }
 
-function closeVerify() {
-
-  $("verifyScreen").classList.remove("active");
-
-  $("drawScreen").style.display = "grid";
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
+function reset(){
+ if(!confirm("¿Querés reiniciar el bingo? Se borrará el historial de imágenes sorteadas."))return;
+ remaining=IMAGES.map((_,i)=>i);
+ drawn=[];
+ current=null;
+ showCurrent();
 }
-
-// ========================================
-// TABLERO GRANDE DE VERIFICACIÓN
-// ========================================
-
-function renderVerify() {
-
-  const grid = $("verifyGrid");
-
-  grid.innerHTML = "";
-
-  if(drawn.length === 0) {
-
-    grid.innerHTML =
-      '<div class="empty">Todavía no salió ninguna imagen.</div>';
-
-  }
-
-  drawn.forEach((index,position) => {
-
-    const card = document.createElement("div");
-
-    card.className = "verify-card";
-
-    const img = document.createElement("img");
-
-    img.src =
-      "imagenes/" + encodeURIComponent(images[index]);
-
-    img.alt = images[index];
-
-    const name = document.createElement("strong");
-
-    name.textContent =
-      images[index].replace(".png","");
-
-    const number = document.createElement("small");
-
-    number.textContent =
-      "Extracción " + (position + 1);
-
-    card.append(img,name,number);
-
-    grid.appendChild(card);
-
-  });
-
-  renderWinners();
-}
-
-// ========================================
-// REGISTRO DE LOS TRES PREMIOS
-// ========================================
-
-function saveWinner() {
-
-  const prize = $("prizeSelect").value;
-
-  const name = $("winnerName").value.trim();
-
-  if(winners.some(w => w.prize === prize)) {
-
-    alert("Este premio ya tiene un ganador registrado.");
-
-    return;
-  }
-
-  if(!name) {
-
-    alert("Escribí el nombre del ganador.");
-
-    return;
-  }
-
-  winners.push({
-    prize,
-    name
-  });
-
-  $("winnerName").value = "";
-
-  renderWinners();
-
-}
-
-function renderWinners() {
-
-  const box = $("winners");
-
-  box.innerHTML = "";
-
-  if(winners.length === 0) {
-
-    box.textContent = "Todavía no hay ganadores registrados.";
-
-    return;
-  }
-
-  winners
-    .sort((a,b) => Number(a.prize) - Number(b.prize))
-    .forEach(winner => {
-
-      const item = document.createElement("div");
-
-      item.className = "winner";
-
-      item.textContent =
-        "🏆 Premio " + winner.prize + ": " + winner.name;
-
-      box.appendChild(item);
-
-    });
-
-}
-
-// ========================================
-// REINICIAR EL BINGO
-// ========================================
-
-function reset() {
-
-  if(!confirm(
-    "¿Querés reiniciar el bingo? Se borrará el historial."
-  )) return;
-
-  remaining = images.map((_,i) => i);
-
-  drawn = [];
-
-  current = null;
-
-  winners = [];
-
-  showCurrent();
-
-  renderWinners();
-
-  closeVerify();
-
-}
-
-// ========================================
-// BOTONES
-// ========================================
 
 $("drawBtn").addEventListener("click",draw);
-
 $("undoBtn").addEventListener("click",undo);
-
-$("verifyBtn").addEventListener("click",openVerify);
-
-$("backBtn").addEventListener("click",closeVerify);
-
-$("saveWinner").addEventListener("click",saveWinner);
-
 $("resetBtn").addEventListener("click",reset);
 
-$("fullBtn").addEventListener("click",() => {
-
-  if(!document.fullscreenElement) {
-
-    document.documentElement.requestFullscreen?.();
-
-  } else {
-
-    document.exitFullscreen?.();
-
-  }
-
+$("fullBtn").addEventListener("click",()=>{
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
+ else document.exitFullscreen?.();
 });
 
-// Barra espaciadora para sortear
-
-document.addEventListener("keydown",event => {
-
-  if(
-    event.code === "Space" &&
-    !event.repeat &&
-    !["INPUT","SELECT","TEXTAREA"].includes(
-      document.activeElement.tagName
-    ) &&
-    !$("verifyScreen").classList.contains("active")
-  ) {
-
-    event.preventDefault();
-
-    draw();
-
-  }
-
+document.addEventListener("keydown",e=>{
+ if(e.code==="Space"&&!e.repeat&&!["INPUT","TEXTAREA","BUTTON"].includes(document.activeElement.tagName)){
+  e.preventDefault();
+  draw();
+ }
 });
 
-// INICIO
+function openVerify(){
+ $("verifyPanel").hidden=false;
+ $("verifyPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ renderVerify();
+}
+
+function closeVerify(){
+ $("verifyPanel").hidden=true;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderVerify(){
+ const grid=$("verifyGrid");
+ grid.innerHTML="";
+ if(!drawn.length){
+  grid.innerHTML='<div class="verify-empty">Todavía no salió ninguna imagen. Volvé al sorteo y sacá la primera bolilla.</div>';
+ }
+ drawn.forEach((idx,pos)=>{
+  const name=IMAGES[idx];
+  const card=document.createElement("div");
+  card.className="verify-card";
+  const img=document.createElement("img");
+  img.src=imagePath(name);
+  img.alt=name;
+  const title=document.createElement("strong");
+  title.textContent=name.replace(".png","");
+  const number=document.createElement("small");
+  number.textContent="Salió en el turno "+(pos+1);
+  card.append(img,title,number);
+  grid.appendChild(card);
+ });
+
+ const list=$("winnerList");
+ list.innerHTML="";
+ if(!winners.length){
+  list.innerHTML='<span style="color:#817666">Todavía no registraste ganadores.</span>';
+  return;
+ }
+ winners.forEach(w=>{
+  const chip=document.createElement("div");
+  chip.className="winner-chip";
+  chip.textContent="🏆 Premio "+w.prize+": "+(w.name||"Ganador/a sin nombre");
+  list.appendChild(chip);
+ });
+}
+
+$("verifyBtn").addEventListener("click",openVerify);
+$("backBtn").addEventListener("click",closeVerify);
+
+$("saveWinnerBtn").addEventListener("click",()=>{
+ const prize=$("prizeSelect").value;
+ const name=$("winnerName").value.trim();
+ winners=winners.filter(w=>w.prize!==prize);
+ winners.push({prize,name});
+ winners.sort((a,b)=>Number(a.prize)-Number(b.prize));
+ $("winnerName").value="";
+ renderVerify();
+});
 
 showCurrent();
-
 </script>
-
 </body>
 </html>

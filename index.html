@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolillero Navideño</title>
+
+<style>
+:root {
+  --verde:#173f33;
+  --verde2:#285b47;
+  --bordo:#982c3a;
+  --dorado:#c49a50;
+  --crema:#fbf5e9;
+  --texto:#29382f;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--texto);
+  background:linear-gradient(140deg,#fffdf7,#f1e5d0);
+  min-height:100vh;
+}
+
+header {
+  background:linear-gradient(120deg,#12372d,#285b47);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:5px solid var(--dorado);
+}
+
+header h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(28px,5vw,48px);
+  margin:8px 0;
+}
+
+header p { margin:0;color:#e8dfc9; }
+
+main {
+  max-width:1250px;
+  width:94%;
+  margin:25px auto;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.counter {
+  background:white;
+  padding:12px 18px;
+  border-radius:15px;
+  box-shadow:0 4px 15px #00000010;
+  font-weight:bold;
+  color:var(--verde);
+}
+
+.counter strong { font-size:25px; }
+
+.progress {
+  height:7px;
+  background:#e7dfd1;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:7px;
+  width:200px;
+}
+
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--dorado);
+  transition:.3s;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:18px;
+}
+
+.panel {
+  background:#fffdf8;
+  border:1px solid #e5d8c1;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 10px 30px #0000000c;
+}
+
+.photo {
+  height:clamp(300px,48vw,570px);
+  width:100%;
+  background:#f5eddf;
+  border:7px solid white;
+  border-radius:17px;
+  box-shadow:0 4px 20px #00000015;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.placeholder {
+  text-align:center;
+  color:var(--verde);
+  padding:20px;
+}
+
+.placeholder div { font-size:65px; }
+
+.current-name {
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:bold;
+  text-align:center;
+  margin:17px 0;
+  color:var(--verde);
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+button {
+  border:0;
+  border-radius:30px;
+  padding:13px 20px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover { filter:brightness(1.08);transform:translateY(-1px); }
+button:disabled { opacity:.4;cursor:not-allowed; }
+
+.primary { background:var(--bordo);color:white; }
+.secondary { background:#e9dfcd;color:var(--verde); }
+.dark { background:var(--verde);color:white; }
+
+.side h2 {
+  color:var(--verde);
+  font-family:Georgia,serif;
+  margin-top:0;
+}
+
+.history {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  max-height:520px;
+  overflow-y:auto;
+}
+
+.thumb {
+  position:relative;
+  border:2px solid #e5d8c1;
+  border-radius:9px;
+  overflow:hidden;
+  padding:0;
+  background:#eee;
+  aspect-ratio:1;
+}
+
+.thumb img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.thumb span {
+  position:absolute;
+  top:4px;
+  left:4px;
+  background:var(--verde);
+  color:white;
+  padding:3px 7px;
+  border-radius:15px;
+  font-size:11px;
+}
+
+.verify {
+  margin-top:22px;
+  display:none;
+}
+
+.verify.active { display:block; }
+
+.verify h2 {
+  font-family:Georgia,serif;
+  color:var(--verde);
+  font-size:30px;
+}
+
+.verify-intro { color:#786e60; }
+
+.verify-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+
+.verify-card {
+  background:#f5eddf;
+  padding:9px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.verify-card img {
+  width:100%;
+  height:175px;
+  object-fit:contain;
+  background:white;
+  border-radius:8px;
+}
+
+.verify-card strong {
+  display:block;
+  padding:8px 2px;
+  overflow-wrap:anywhere;
+  color:var(--verde);
+}
+
+.prizes {
+  background:#f5eddf;
+  padding:15px;
+  border-radius:14px;
+  margin:18px 0;
+}
+
+.prize-form {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+input,select {
+  padding:11px;
+  border:1px solid #d8c9ad;
+  border-radius:9px;
+  font-size:15px;
+}
+
+input { flex:1;min-width:170px; }
+
+.winners {
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.winner {
+  background:#e5efe5;
+  border:1px solid #c4d9c5;
+  border-radius:10px;
+  padding:9px;
+  color:var(--verde);
+}
+
+.empty {
+  color:#8d806d;
+  text-align:center;
+  padding:25px;
+  grid-column:1/-1;
+}
+
+footer {
+  text-align:center;
+  color:#847762;
+  padding:15px;
+}
+
+@media(max-width:800px) {
+  .layout { grid-template-columns:1fr; }
+  .history { grid-template-columns:repeat(5,1fr);max-height:230px; }
+  .photo { height:65vw; }
+}
+
+@media(max-width:450px) {
+  .history { grid-template-columns:repeat(4,1fr); }
+  .panel { padding:13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>✨ EDICIÓN ESPECIAL ✨</div>
+  <h1>🎄 BOLILLERO NAVIDEÑO 🎄</h1>
+  <p>¡Que comience el bingo!</p>
+</header>
+
+<main>
+
+  <div class="top">
+    <div>
+      <strong>¡Mucha suerte a todos!</strong>
+      <div>Una imagen por vez. Ninguna se repite.</div>
+    </div>
+
+    <div class="counter">
+      <strong id="count">0 / 55</strong>
+      <div class="progress"><div id="progress"></div></div>
+    </div>
+  </div>
+
+  <section class="layout" id="drawScreen">
+
+    <div class="panel">
+      <div class="photo" id="photo">
+        <div class="placeholder">
+          <div>🎁</div>
+          <h2>¿Quién será el primero?</h2>
+          <p>Presioná el botón para sacar una imagen.</p>
+        </div>
+      </div>
+
+      <div class="current-name" id="currentName">
+        ¡Mucha suerte!
+      </div>
+
+      <div class="buttons">
+        <button class="primary" id="drawBtn">
+          🎄 SACAR PRÓXIMA IMAGEN
+        </button>
+
+        <button class="secondary" id="undoBtn" disabled>
+          ↶ Deshacer última
+        </button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h2>🎅 Ya salieron</h2>
+      <p id="historyCount">Todavía no salió ninguna.</p>
+      <div class="history" id="history">
+        <div class="empty">Acá aparecerán las imágenes.</div>
+      </div>
+    </aside>
+
+  </section>
+
+  <div class="buttons">
+    <button class="dark" id="verifyBtn">
+      🔎 VERIFICAR LÍNEA / BINGO
+    </button>
+
+    <button class="secondary" id="fullBtn">
+      ⛶ Pantalla completa
+    </button>
+
+    <button class="secondary" id="resetBtn">
+      ↻ Reiniciar bingo
+    </button>
+  </div>
+
+  <section class="panel verify" id="verifyScreen">
+
+    <h2>🏆 Control de ganadores</h2>
+
+    <p class="verify-intro">
+      Estas son todas las imágenes que salieron hasta el momento.
+      Compará con el cartón del participante.
+    </p>
+
+    <div class="prizes">
+      <h3>Registrar ganador</h3>
+
+      <div class="prize-form">
+        <select id="prizeSelect">
+          <option value="1">Premio 1</option>
+          <option value="2">Premio 2</option>
+          <option value="3">Premio 3</option>
+        </select>
+
+        <input
+          type="text"
+          id="winnerName"
+          placeholder="Nombre del ganador/a"
+        >
+
+        <button class="primary" id="saveWinner">
+          Guardar ganador
+        </button>
+      </div>
+
+      <div class="winners" id="winners"></div>
+    </div>
+
+    <h3>Imágenes sorteadas</h3>
+
+    <div class="verify-grid" id="verifyGrid"></div>
+
+    <div class="buttons">
+      <button class="dark" id="backBtn">
+        ← VOLVER AL SORTEO
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  ✨ ¡Felices fiestas y buen bingo! ✨
+</footer>
+
+<script>
+
+// ========================================
+// LAS 55 FOTOGRAFÍAS
+// ========================================
+
+const images = [
+"aim 1.png",
+"aime .png",
+"aime 2.png",
+"aime 4.png",
+"aime 5.png",
+"clo 1.png",
+"clo 2.png",
+"clo 3.png",
+"clo 4.png",
+"clo 5.png",
+"fer 1.png",
+"fer 2.png",
+"fer 3.png",
+"fer 4.png",
+"fer 5.png",
+"juli 1.png",
+"juli 2.png",
+"juli 3.png",
+"juli 4.png",
+"juli 5.png",
+"lu 1.png",
+"lu 2.png",
+"lu 3.png",
+"lu 4.png",
+"lu 5.png",
+"mai 1.png",
+"mai 2.png",
+"mai 3.png",
+"mai 4.png",
+"mai 5.png",
+"nico 1.png",
+"nico 2.png",
+"nico 3.png",
+"nico 4.png",
+"nico 5.png",
+"nini 1.png",
+"nini 2.png",
+"nini 3.png",
+"nini 4.png",
+"nini 5.png",
+"pablo 1.png",
+"pablo 2.png",
+"pablo 3.png",
+"pablo 4.png",
+"pablo 5.png",
+"to 2.png",
+"to 3.png",
+"to 4.png",
+"to 5.png",
+"tomi 1.png",
+"tomi 2.png",
+"tomi 3.png",
+"tomi 4.png",
+"tomi 5.png",
+"toto 1.png"
+];
+
+// ========================================
+// VARIABLES DEL SORTEO
+// ========================================
+
+let remaining = images.map((_,i) => i);
+let drawn = [];
+let current = null;
+let winners = [];
+
+const $ = id => document.getElementById(id);
+
+// ========================================
+// MOSTRAR IMAGEN ACTUAL
+// ========================================
+
+function showCurrent() {
+
+  const photo = $("photo");
+
+  if(current === null) {
+
+    photo.innerHTML = `
+      <div class="placeholder">
+        <div>🎁</div>
+        <h2>¿Quién será el primero?</h2>
+        <p>Presioná el botón para comenzar.</p>
+      </div>
+    `;
+
+    $("currentName").textContent = "¡Mucha suerte!";
+
+  } else {
+
+    const img = document.createElement("img");
+
+    img.src = "imagenes/" + encodeURIComponent(images[current]);
+    img.alt = images[current];
+
+    photo.innerHTML = "";
+    photo.appendChild(img);
+
+    $("currentName").textContent =
+      images[current].replace(".png","");
+  }
+
+  $("count").textContent =
+    drawn.length + " / " + images.length;
+
+  $("progress").style.width =
+    (drawn.length / images.length * 100) + "%";
+
+  $("historyCount").textContent =
+    drawn.length === 0
+    ? "Todavía no salió ninguna."
+    : drawn.length + " imágenes sorteadas.";
+
+  $("drawBtn").disabled = remaining.length === 0;
+
+  $("drawBtn").textContent =
+    remaining.length === 0
+    ? "🎉 ¡SALIERON TODAS!"
+    : "🎄 SACAR PRÓXIMA IMAGEN";
+
+  $("undoBtn").disabled = drawn.length === 0;
+
+  renderHistory();
+}
+
+// ========================================
+// SACAR UNA IMAGEN ALEATORIA
+// ========================================
+
+function draw() {
+
+  if(remaining.length === 0) return;
+
+  const position = Math.floor(
+    Math.random() * remaining.length
+  );
+
+  current = remaining.splice(position,1)[0];
+
+  drawn.push(current);
+
+  showCurrent();
+}
+
+// ========================================
+// HISTORIAL DE IMÁGENES
+// ========================================
+
+function renderHistory() {
+
+  const history = $("history");
+
+  history.innerHTML = "";
+
+  if(drawn.length === 0) {
+
+    history.innerHTML =
+      '<div class="empty">Acá aparecerán las imágenes.</div>';
+
+    return;
+  }
+
+  drawn.forEach((index,position) => {
+
+    const button = document.createElement("button");
+    button.className = "thumb";
+    button.type = "button";
+
+    const img = document.createElement("img");
+
+    img.src =
+      "imagenes/" + encodeURIComponent(images[index]);
+
+    img.alt = images[index];
+
+    const number = document.createElement("span");
+
+    number.textContent = position + 1;
+
+    button.append(img,number);
+
+    button.title = images[index];
+
+    button.onclick = () => {
+
+      current = index;
+
+      const mainImg = document.createElement("img");
+
+      mainImg.src =
+        "imagenes/" + encodeURIComponent(images[index]);
+
+      $("photo").innerHTML = "";
+      $("photo").appendChild(mainImg);
+
+      $("currentName").textContent =
+        images[index].replace(".png","");
+
+    };
+
+    history.appendChild(button);
+
+  });
+}
+
+// ========================================
+// DESHACER ÚLTIMA EXTRACCIÓN
+// ========================================
+
+function undo() {
+
+  if(drawn.length === 0) return;
+
+  const last = drawn.pop();
+
+  remaining.push(last);
+
+  current = drawn.length
+    ? drawn[drawn.length - 1]
+    : null;
+
+  showCurrent();
+}
+
+// ========================================
+// VERIFICAR LÍNEA O BINGO
+// ========================================
+
+function openVerify() {
+
+  $("drawScreen").style.display = "none";
+
+  $("verifyScreen").classList.add("active");
+
+  renderVerify();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeVerify() {
+
+  $("verifyScreen").classList.remove("active");
+
+  $("drawScreen").style.display = "grid";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+// ========================================
+// TABLERO GRANDE DE VERIFICACIÓN
+// ========================================
+
+function renderVerify() {
+
+  const grid = $("verifyGrid");
+
+  grid.innerHTML = "";
+
+  if(drawn.length === 0) {
+
+    grid.innerHTML =
+      '<div class="empty">Todavía no salió ninguna imagen.</div>';
+
+  }
+
+  drawn.forEach((index,position) => {
+
+    const card = document.createElement("div");
+
+    card.className = "verify-card";
+
+    const img = document.createElement("img");
+
+    img.src =
+      "imagenes/" + encodeURIComponent(images[index]);
+
+    img.alt = images[index];
+
+    const name = document.createElement("strong");
+
+    name.textContent =
+      images[index].replace(".png","");
+
+    const number = document.createElement("small");
+
+    number.textContent =
+      "Extracción " + (position + 1);
+
+    card.append(img,name,number);
+
+    grid.appendChild(card);
+
+  });
+
+  renderWinners();
+}
+
+// ========================================
+// REGISTRO DE LOS TRES PREMIOS
+// ========================================
+
+function saveWinner() {
+
+  const prize = $("prizeSelect").value;
+
+  const name = $("winnerName").value.trim();
+
+  if(winners.some(w => w.prize === prize)) {
+
+    alert("Este premio ya tiene un ganador registrado.");
+
+    return;
+  }
+
+  if(!name) {
+
+    alert("Escribí el nombre del ganador.");
+
+    return;
+  }
+
+  winners.push({
+    prize,
+    name
+  });
+
+  $("winnerName").value = "";
+
+  renderWinners();
+
+}
+
+function renderWinners() {
+
+  const box = $("winners");
+
+  box.innerHTML = "";
+
+  if(winners.length === 0) {
+
+    box.textContent = "Todavía no hay ganadores registrados.";
+
+    return;
+  }
+
+  winners
+    .sort((a,b) => Number(a.prize) - Number(b.prize))
+    .forEach(winner => {
+
+      const item = document.createElement("div");
+
+      item.className = "winner";
+
+      item.textContent =
+        "🏆 Premio " + winner.prize + ": " + winner.name;
+
+      box.appendChild(item);
+
+    });
+
+}
+
+// ========================================
+// REINICIAR EL BINGO
+// ========================================
+
+function reset() {
+
+  if(!confirm(
+    "¿Querés reiniciar el bingo? Se borrará el historial."
+  )) return;
+
+  remaining = images.map((_,i) => i);
+
+  drawn = [];
+
+  current = null;
+
+  winners = [];
+
+  showCurrent();
+
+  renderWinners();
+
+  closeVerify();
+
+}
+
+// ========================================
+// BOTONES
+// ========================================
+
+$("drawBtn").addEventListener("click",draw);
+
+$("undoBtn").addEventListener("click",undo);
+
+$("verifyBtn").addEventListener("click",openVerify);
+
+$("backBtn").addEventListener("click",closeVerify);
+
+$("saveWinner").addEventListener("click",saveWinner);
+
+$("resetBtn").addEventListener("click",reset);
+
+$("fullBtn").addEventListener("click",() => {
+
+  if(!document.fullscreenElement) {
+
+    document.documentElement.requestFullscreen?.();
+
+  } else {
+
+    document.exitFullscreen?.();
+
+  }
+
+});
+
+// Barra espaciadora para sortear
+
+document.addEventListener("keydown",event => {
+
+  if(
+    event.code === "Space" &&
+    !event.repeat &&
+    !["INPUT","SELECT","TEXTAREA"].includes(
+      document.activeElement.tagName
+    ) &&
+    !$("verifyScreen").classList.contains("active")
+  ) {
+
+    event.preventDefault();
+
+    draw();
+
+  }
+
+});
+
+// INICIO
+
+showCurrent();
+
+</script>
+
+</body>
+</html>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bolillero Navideño</title>
+<title>Juegos Navideños</title>
 <style>
 :root{--green:#173f33;--green2:#245847;--red:#9d2635;--gold:#c69b4b;--cream:#fbf5e9;--ink:#26352e}
 *{box-sizing:border-box}
@@ -65,9 +65,102 @@ footer{text-align:center;color:#7d705f;padding:0 16px 28px;font-size:.8rem}
 @media(max-width:800px){.stage{grid-template-columns:1fr}.side{order:2}.history{grid-template-columns:repeat(5,1fr);max-height:220px}.image-wrap{height:min(72vw,440px)}}
 @media(max-width:420px){.history{grid-template-columns:repeat(4,1fr)}button{padding:12px 15px}}
 @media print{header,.actions,.bottom,.note{display:none}.stage{display:block}.side{display:none}}
+
+/* MENÚ Y JUEGOS ADICIONALES */
+.home-screen,.prompt-screen{width:min(1100px,94vw);margin:30px auto 50px}
+.home-hero{text-align:center;padding:28px 16px 20px}
+.home-hero .kicker{color:#a47b32}
+.home-hero h2{font:700 clamp(2rem,5vw,3.2rem) Georgia,serif;color:#173f33;margin:8px 0}
+.home-hero p{color:#786e60;margin:0}
+.game-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.game-card{background:#fffdf8;border:1px solid #e6d8bf;border-radius:24px;padding:25px 20px;text-align:center;box-shadow:0 14px 38px #553b1917;display:flex;flex-direction:column;align-items:center;min-height:250px}
+.game-icon{font-size:3.5rem;margin:2px 0 12px}
+.game-card h3{font:700 1.55rem Georgia,serif;color:#173f33;margin:0 0 8px}
+.game-card p{color:#786e60;font-size:.95rem;line-height:1.5;flex:1;margin:0 0 18px}
+.game-card button{width:100%;background:linear-gradient(135deg,#a32637,#7d1d2b);color:white}
+.home-footer{text-align:center;color:#897b67;margin-top:24px;font-size:.9rem}
+.prompt-screen{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.prompt-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prompt-card{width:100%;max-width:850px;min-height:330px;margin:22px auto;background:#fffdf8;border:1px solid #e6d8bf;border-radius:28px;box-shadow:0 14px 38px #553b1917;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,6vw,60px);position:relative;overflow:hidden}
+.prompt-card:before,.prompt-card:after{content:"✦";position:absolute;color:#c69b4b;font-size:2rem;opacity:.65}
+.prompt-card:before{top:20px;left:25px}.prompt-card:after{bottom:20px;right:25px}
+.prompt-number{color:#a47b32;font-size:.82rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.prompt-text{font:700 clamp(1.8rem,4.5vw,3.2rem) Georgia,serif;color:#173f33;line-height:1.2;max-width:720px}
+.prompt-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;width:100%}
+.prompt-actions button{min-width:170px}
+.prompt-progress{height:7px;background:#e6dccb;border-radius:20px;overflow:hidden;width:min(450px,80vw);margin:16px auto 0}
+.prompt-progress span{display:block;height:100%;background:linear-gradient(90deg,#c69b4b,#e4bd69);width:0;transition:width .25s}
+#bingoGame[hidden],#homeScreen[hidden],#bastaGame[hidden],#unanimousGame[hidden]{display:none!important}
+#bingoGame>.bottom .menu-return{background:#e9dfcd;color:#3d4a40}
+@media(max-width:760px){.game-cards{grid-template-columns:1fr}.game-card{min-height:210px}.prompt-card{min-height:280px}}
+
 </style>
 </head>
+
 <body>
+<section id="homeScreen" class="home-screen">
+  <div class="home-hero">
+    <div class="kicker">Edición especial · Navidad</div>
+    <h2>🎄 ¡Noche de juegos navideños! 🎄</h2>
+    <p>Elegí un juego y preparate para compartir, reír y pasarla bien.</p>
+  </div>
+  <div class="game-cards">
+    <article class="game-card">
+      <div class="game-icon">🎁</div>
+      <h3>Bingo navideño</h3>
+      <p>El bolillero de imágenes, el historial de sorteos y el control de los tres premios.</p>
+      <button type="button" onclick="openGame('bingo')">Jugar al bingo</button>
+    </article>
+    <article class="game-card">
+      <div class="game-icon">✍️</div>
+      <h3>BASTA navideño</h3>
+      <p>Una consigna por vez. Pensá tu respuesta y pedí la siguiente cuando estén listos.</p>
+      <button type="button" onclick="startPromptGame('basta')">Jugar al BASTA</button>
+    </article>
+    <article class="game-card">
+      <div class="game-icon">🤝</div>
+      <h3>Unánime</h3>
+      <p>Una frase por vez para intentar coincidir con las respuestas de los demás.</p>
+      <button type="button" onclick="startPromptGame('unanimous')">Jugar a Unánime</button>
+    </article>
+  </div>
+  <div class="home-footer">✨ Tres juegos para compartir la magia de la Navidad ✨</div>
+</section>
+
+<section id="bastaGame" class="prompt-screen" hidden>
+  <div class="prompt-top">
+    <button class="secondary small" type="button" onclick="goHome()">← Menú principal</button>
+    <span class="kicker" style="color:#a47b32">Juego 2 · BASTA navideño</span>
+  </div>
+  <div class="prompt-card">
+    <div class="prompt-number" id="bastaNumber">CONSIGNA 1 DE 9</div>
+    <div class="prompt-text" id="bastaText"></div>
+  </div>
+  <div class="prompt-actions">
+    <button class="primary" type="button" id="bastaNext">Siguiente →</button>
+    <button class="secondary" type="button" onclick="startPromptGame('basta')">↻ Volver a mezclar</button>
+  </div>
+  <div class="prompt-progress"><span id="bastaProgress"></span></div>
+</section>
+
+<section id="unanimousGame" class="prompt-screen" hidden>
+  <div class="prompt-top">
+    <button class="secondary small" type="button" onclick="goHome()">← Menú principal</button>
+    <span class="kicker" style="color:#a47b32">Juego 3 · Unánime</span>
+  </div>
+  <div class="prompt-card">
+    <div class="prompt-number" id="unanimousNumber">FRASE 1 DE 9</div>
+    <div class="prompt-text" id="unanimousText"></div>
+  </div>
+  <div class="prompt-actions">
+    <button class="primary" type="button" id="unanimousNext">Siguiente →</button>
+    <button class="secondary" type="button" onclick="startPromptGame('unanimous')">↻ Volver a mezclar</button>
+  </div>
+  <div class="prompt-progress"><span id="unanimousProgress"></span></div>
+</section>
+
+<section id="bingoGame" hidden>
+
 <header>
 <div class="kicker">Edición especial · Navidad</div>
 <h1>🎄 Bolillero Navideño 🎄</h1>
@@ -104,6 +197,7 @@ footer{text-align:center;color:#7d705f;padding:0 16px 28px;font-size:.8rem}
 <button class="dark small" id="verifyBtn">🔎 Verificar línea / bingo</button>
 <button class="dark small" id="fullBtn">⛶ Pantalla completa</button>
 <button class="secondary small" id="resetBtn">↻ Reiniciar bingo</button>
+<button class="menu-return small" type="button" onclick="goHome()">← Menú principal</button>
 </div>
 
 <section id="verifyPanel" class="verify-panel" hidden>
@@ -128,6 +222,7 @@ footer{text-align:center;color:#7d705f;padding:0 16px 28px;font-size:.8rem}
 <p class="note">Consejo: conectá la computadora a una pantalla grande. También podés usar la barra espaciadora para sacar la próxima imagen.</p>
 </main>
 <footer>✨ ¡Felices fiestas y buen bingo! ✨</footer>
+</section>
 
 <script>
 // IMPORTANTE: las imágenes deben estar junto a este index.html.
@@ -284,7 +379,7 @@ $("fullBtn").addEventListener("click",()=>{
 });
 
 document.addEventListener("keydown",e=>{
- if(e.code==="Space"&&!e.repeat&&!["INPUT","TEXTAREA","BUTTON"].includes(document.activeElement.tagName)){
+ if(!$("bingoGame").hidden && e.code==="Space"&&!e.repeat&&!["INPUT","TEXTAREA","BUTTON"].includes(document.activeElement.tagName)){
   e.preventDefault();
   draw();
  }
@@ -348,6 +443,117 @@ $("saveWinnerBtn").addEventListener("click",()=>{
  $("winnerName").value="";
  renderVerify();
 });
+
+
+// MENÚ PRINCIPAL Y JUEGOS DE CONSIGNAS
+const BASTA_PROMPTS = [
+"Regalo que me gustaría recibir.",
+"Comida típica de Navidad.",
+"Algo que no puede faltar en el arbolito.",
+"Personaje navideño.",
+"Película para ver en Navidad.",
+"Algo que se come en la mesa dulce.",
+"Excusa para llegar tarde a la cena de Navidad.",
+"Algo que puede arruinar la Navidad.",
+"Algo que haría un Grinch."
+];
+
+const UNANIMOUS_PROMPTS = [
+"Algo que siempre hay en una mesa navideña.",
+"Un regalo que todo niño/a quiere recibir.",
+"Algo que hace Papá Noel.",
+"Una comida que sobra después de Navidad.",
+"Algo que se rompe en las fiestas.",
+"Películas navideñas.",
+"Comidas navideñas.",
+"Una tradición navideña argentina.",
+"Diferencias entre la Navidad yanky y la nuestra."
+];
+
+let bastaOrder = [];
+let unanimousOrder = [];
+let bastaPosition = 0;
+let unanimousPosition = 0;
+
+function hideAllScreens(){
+ $("homeScreen").hidden = true;
+ $("bingoGame").hidden = true;
+ $("bastaGame").hidden = true;
+ $("unanimousGame").hidden = true;
+}
+
+function openGame(game){
+ hideAllScreens();
+ if(game === "bingo"){
+  $("bingoGame").hidden = false;
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+}
+
+function goHome(){
+ hideAllScreens();
+ $("homeScreen").hidden = false;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function shuffledIndexes(length){
+ const indexes = Array.from({length},(_,i)=>i);
+ for(let i=indexes.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [indexes[i],indexes[j]]=[indexes[j],indexes[i]];
+ }
+ return indexes;
+}
+
+function startPromptGame(game){
+ hideAllScreens();
+ if(game === "basta"){
+  bastaOrder=shuffledIndexes(BASTA_PROMPTS.length);
+  bastaPosition=0;
+  $("bastaGame").hidden=false;
+  renderPrompt("basta");
+ }else{
+  unanimousOrder=shuffledIndexes(UNANIMOUS_PROMPTS.length);
+  unanimousPosition=0;
+  $("unanimousGame").hidden=false;
+  renderPrompt("unanimous");
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderPrompt(game){
+ const isBasta=game==="basta";
+ const prompts=isBasta?BASTA_PROMPTS:UNANIMOUS_PROMPTS;
+ const order=isBasta?bastaOrder:unanimousOrder;
+ const position=isBasta?bastaPosition:unanimousPosition;
+ const prefix=isBasta?"basta":"unanimous";
+ $(prefix+"Number").textContent=(isBasta?"CONSIGNA ":"FRASE ")+(position+1)+" DE "+prompts.length;
+ $(prefix+"Text").textContent=prompts[order[position]];
+ $(prefix+"Progress").style.width=((position+1)/prompts.length*100)+"%";
+ const next=$(prefix+"Next");
+ if(position===prompts.length-1){
+  next.textContent="Volver a empezar ↻";
+ }else{
+  next.textContent="Siguiente →";
+ }
+}
+
+function nextPrompt(game){
+ const isBasta=game==="basta";
+ const prompts=isBasta?BASTA_PROMPTS:UNANIMOUS_PROMPTS;
+ if(isBasta){
+  if(bastaPosition>=prompts.length-1){startPromptGame("basta");return;}
+  bastaPosition++;
+ }else{
+  if(unanimousPosition>=prompts.length-1){startPromptGame("unanimous");return;}
+  unanimousPosition++;
+ }
+ renderPrompt(game);
+}
+
+$("bastaNext").addEventListener("click",()=>nextPrompt("basta"));
+$("unanimousNext").addEventListener("click",()=>nextPrompt("unanimous"));
+
 
 showCurrent();
 </script>
